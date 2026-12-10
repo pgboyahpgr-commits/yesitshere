@@ -44,7 +44,7 @@ const RULES: { id: string; pattern: RegExp; label: string; advice: string; sever
   },
   {
     id: "money",
-    pattern: /\b(?:reward|£|rs\.?|₹|\$)\s?\d{3,}|\b\d+\s?(?:reward|bounty)\b/i,
+    pattern: /(?:£|rs\.?|₹|\$)\s?\d{3,}|\b(?:reward|bounty)\b[^\n]{0,16}?\d{3,}|\b\d{3,}\s?(?:reward|bounty)\b/i,
     label: "A money offer",
     advice: "A finder's fee is never required. Say thank you instead.",
     severity: "medium",
