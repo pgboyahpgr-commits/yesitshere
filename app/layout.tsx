@@ -99,8 +99,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className={`${inter.variable} ${fraunces.variable}`}>
         <Providers>{children}</Providers>
-        <Analytics />
-        <SpeedInsights />
+        {process.env.VERCEL === "1" ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   );

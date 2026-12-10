@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Self-contained server output for Cloud Run / any container host.
+  // Vercel handles this automatically too.
+  output: "standalone",
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [],

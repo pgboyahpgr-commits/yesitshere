@@ -11,10 +11,8 @@ const ComposerContext = createContext<ComposerApi | null>(null);
 
 export function ComposerProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<{ prefill: ComposerPrefill; key: number } | null>(null);
-  const [counter, setCounter] = useState(0);
 
   const openComposer = useCallback((prefill: ComposerPrefill = {}) => {
-    setCounter((value) => value + 1);
     setSession({ prefill, key: Date.now() });
   }, []);
 

@@ -23,6 +23,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { ClaimSheet } from "@/components/feed/ClaimSheet";
 import { TimeAgo } from "@/components/ui/TimeAgo";
 import { useToast } from "@/components/ui/Toast";
+import { illustrationForCategory } from "@/lib/emoji";
 import { rankMatches } from "@/lib/matching";
 import { useApp } from "@/lib/store";
 import { dateTime } from "@/lib/format";
@@ -92,6 +93,9 @@ export function ItemView({ postId, seedPost }: { postId: string; seedPost: Post 
           {post.photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={post.photo} alt={post.title} />
+          ) : illustrationForCategory(post.category) ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="post-art-illustration" src={illustrationForCategory(post.category) ?? ""} alt="" aria-hidden />
           ) : (
             <span className="post-art-emoji" role="img" aria-label={post.category}>
               {post.emoji}
@@ -116,7 +120,7 @@ export function ItemView({ postId, seedPost }: { postId: string; seedPost: Post 
           </div>
           <div className="art-bottom">
             <span className="art-category">{post.category}</span>
-            <span className="tag" style={{ color: "rgba(255,255,255,0.92)", textShadow: "0 1px 6px rgba(0,0,0,0.4)" }}>
+            <span className="art-place">
               <MapPin size={13} aria-hidden /> {post.area}
             </span>
           </div>

@@ -1,3 +1,4 @@
+import { hashSimilarity } from "./image-hash";
 import type { MatchPair } from "./types";
 
 /**
@@ -10,8 +11,8 @@ import type { MatchPair } from "./types";
 
 const STOP = new Set(
   `the a an and or of for to at on in by near with from my our their this that was were is are be been have has had
-   lost found missing item items very really just small large little please help looking owner owners silver black white
-   red blue green tan cream brown old new set pair one two three we i you it its my me he she they them there here
+   lost found missing item items very really just small large little please help looking owner owners
+   set pair one two three we i you it its my me he she they them there here
    about after before around today yesterday tonight morning evening night pm am o clock street road lane park`
     .split(/\s+/)
     .filter(Boolean),
@@ -27,6 +28,7 @@ export interface MatchInput {
   occurredAt?: string;
   createdAt?: string;
   status?: string;
+  imageHash?: string;
 }
 
 export function tokenize(value: string): string[] {
@@ -76,8 +78,19 @@ export function scorePair(lost: MatchInput, found: MatchInput): MatchPair | null
   const gap = hoursBetween(lost.occurredAt ?? lost.createdAt, found.occurredAt ?? found.createdAt);
   const timeScore = gap === null ? 0.35 : Math.max(0, 1 - gap / 96);
 
-  let score = 34 + 28 * titleScore + 20 * detailScore + 12 * Math.max(placeScore, samePlace ? 1 : 0) + 6 * timeScore;
-  score = Math.max(0, Math.min(88, Math.round(score)));
+  const imageScore = hashSimilarity(lost.imageHash, found.imageHash);
+  const foundSet = new Set(foundAll);
+  const sharedCount = new Set(lostAll.filter((word) => foundSet.has(word))).size;
+  const evidenceBonus = Math.min(20, sharedCount * 3);
+
+  let score =
+    33 +
+    28 * Math.max(titleScore, detailScore) +
+    12 * Math.max(placeScore, samePlace ? 1 : 0) +
+    6 * timeScore +
+    evidenceBonus +
+    18 * imageScore;
+  score = Math.max(0, Math.min(94, Math.round(score)));
 
   const reasons: string[] = [];
   const words = sharedWords(lostAll, foundAll);
@@ -87,6 +100,7 @@ export function scorePair(lost: MatchInput, found: MatchInput): MatchPair | null
   if (samePlace) reasons.push(`Same spot: ${found.location}`);
   else if (placeScore > 0.19) reasons.push("Nearby reported location");
   if (gap !== null && gap <= 12) reasons.push(`Reported ${Math.max(1, Math.round(gap))}h apart`);
+  if (imageScore >= 0.84) reasons.push(`Photo fingerprint ${Math.round(imageScore * 100)}% similar`);
   reasons.push(`${lost.category} category`);
 
   return { lostId: lost.id, foundId: found.id, score, reasons: unique(reasons).slice(0, 3), engine: "local" };

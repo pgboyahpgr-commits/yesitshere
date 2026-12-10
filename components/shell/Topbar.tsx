@@ -8,8 +8,8 @@ import { Avatar } from "@/components/ui/Avatar";
 import { LogoMark, Wordmark } from "@/components/ui/Logo";
 import { Sheet } from "@/components/ui/Sheet";
 import { useComposer } from "@/components/composer/ComposerProvider";
+import { TimeAgo } from "@/components/ui/TimeAgo";
 import { buildActivity } from "@/lib/activity";
-import { timeAgo } from "@/lib/format";
 import { useApp } from "@/lib/store";
 import { track } from "@/lib/analytics";
 
@@ -90,7 +90,7 @@ export function Topbar() {
         </div>
 
         <div className="search search-desktop">
-          <button type="button" className="search-pill" onClick={() => setSearchOpen(true)} aria-label="Search the neighbourhood">
+          <button type="button" className="search-pill" onClick={() => setSearchOpen(true)}>
             <Search aria-hidden />
             <span className="search-text truncate">Search items, places or people…</span>
             <span className="search-key">
@@ -124,7 +124,7 @@ export function Topbar() {
             <Bell aria-hidden />
           </Link>
           <span className="topbar-sep" aria-hidden />
-          <Link href="/profile" aria-label="Your profile">
+          <Link href="/profile" aria-label={`Your profile, ${state.profile.initials}`}>
             <Avatar author={state.profile} size="sm" />
           </Link>
         </div>
@@ -179,7 +179,8 @@ export function Topbar() {
               <span className="grow">
                 <b>{post.title}</b>
                 <small>
-                  {post.kind === "lost" ? "Missing" : "Found"} · {post.location} · {timeAgo(post.createdAt)}
+                  {post.kind === "lost" ? "Missing" : "Found"} · {post.location} ·{" "}
+                  <TimeAgo iso={post.createdAt} />
                 </small>
               </span>
               <span className={`badge ${post.kind === "lost" ? "badge-lost" : "badge-found"}`}>

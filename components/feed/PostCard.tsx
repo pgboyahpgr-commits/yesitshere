@@ -5,6 +5,7 @@ import { BadgeCheck, Bookmark, Heart, MapPin, MessageCircle, ShieldCheck, Share2
 import { Avatar } from "@/components/ui/Avatar";
 import { TimeAgo } from "@/components/ui/TimeAgo";
 import { useToast } from "@/components/ui/Toast";
+import { illustrationForCategory } from "@/lib/emoji";
 import { useApp } from "@/lib/store";
 import { track } from "@/lib/analytics";
 import type { MatchPair, Post } from "@/lib/types";
@@ -74,6 +75,16 @@ export function PostCard({ post, match, onClaim, onComments, onProof, onFound }:
         {post.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={post.photo} alt={`Photo attached to: ${post.title}`} loading="lazy" decoding="async" />
+        ) : illustrationForCategory(post.category) ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            className="post-art-illustration"
+            src={illustrationForCategory(post.category) ?? ""}
+            alt=""
+            aria-hidden
+            loading="lazy"
+            decoding="async"
+          />
         ) : (
           <span className="post-art-emoji" role="img" aria-label={post.category}>
             {post.emoji}
@@ -97,7 +108,7 @@ export function PostCard({ post, match, onClaim, onComments, onProof, onFound }:
         </div>
 
         <div className="art-bottom">
-          <span className="tag" style={{ color: "rgba(255,255,255,0.9)", textShadow: "0 1px 6px rgba(0,0,0,0.35)" }}>
+          <span className="art-place">
             <MapPin size={13} aria-hidden /> {post.location}
           </span>
           {match ? (
@@ -117,28 +128,27 @@ export function PostCard({ post, match, onClaim, onComments, onProof, onFound }:
 
         <p className="post-desc clamp">{post.description}</p>
 
-        <div className="post-meta">
-          <span>
-            <MapPin aria-hidden /> {post.location}
-          </span>
-          {post.clues.length ? (
-            <span>
-              <Lock aria-hidden /> {post.clues.length} private checks
-            </span>
-          ) : null}
-          {post.status === "reunited" ? (
-            <span style={{ color: "var(--brand)", fontWeight: 650 }}>
-              <CheckCircle2 aria-hidden /> Reunited
-            </span>
-          ) : null}
-        </div>
+        {post.clues.length || post.status === "reunited" ? (
+          <div className="post-meta">
+            {post.clues.length ? (
+              <span>
+                <Lock aria-hidden /> {post.clues.length} private checks
+              </span>
+            ) : null}
+            {post.status === "reunited" ? (
+              <span style={{ color: "var(--brand)", fontWeight: 650 }}>
+                <CheckCircle2 aria-hidden /> Reunited
+              </span>
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="post-actions">
           <button
             type="button"
             className="action"
             aria-pressed={liked}
-            aria-label={liked ? "Unlike" : "Like"}
+            aria-label={liked ? `Unlike this item, ${post.likes} likes` : `Like this item, ${post.likes} likes`}
             onClick={() => {
               like(post.id);
               if (!liked) track("post_liked");
@@ -147,7 +157,12 @@ export function PostCard({ post, match, onClaim, onComments, onProof, onFound }:
             <Heart aria-hidden />
             <span>{post.likes}</span>
           </button>
-          <button type="button" className="action" onClick={() => onComments?.(post)} aria-label="Open comments">
+          <button
+            type="button"
+            className="action"
+            onClick={() => onComments?.(post)}
+            aria-label={`Open ${post.comments.length} comments`}
+          >
             <MessageCircle aria-hidden />
             <span>{post.comments.length}</span>
           </button>

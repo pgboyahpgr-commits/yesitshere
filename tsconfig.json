@@ -36,6 +36,9 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "we-found-it",
+    "we-found-it-live",
+    "uploads"
   ]
 }

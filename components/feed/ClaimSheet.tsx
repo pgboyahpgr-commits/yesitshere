@@ -6,6 +6,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { useToast } from "@/components/ui/Toast";
 import { useApp } from "@/lib/store";
 import { track } from "@/lib/analytics";
+import { dateTime } from "@/lib/format";
 import type { Post } from "@/lib/types";
 
 export function ClaimSheet({ post, onClose }: { post: Post | null; onClose: () => void }) {
@@ -47,7 +48,7 @@ export function ClaimSheet({ post, onClose }: { post: Post | null; onClose: () =
           <div>
             <b>Waiting on {post.author.name}</b>
             <p>
-              Sent {new Date(mine.createdAt).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.
+              Sent {dateTime(mine.createdAt)}.
               The finder will compare answers and may ask a follow-up before arranging a handover.
             </p>
           </div>

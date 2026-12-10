@@ -25,6 +25,8 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Sheet } from "@/components/ui/Sheet";
 import { TimeAgo } from "@/components/ui/TimeAgo";
 import { useToast } from "@/components/ui/Toast";
+import { AgentTrail } from "@/components/proof/AgentTrail";
+import { rankMatches } from "@/lib/matching";
 import { analyseProof, claimSummary, suggestFollowUp } from "@/lib/proof";
 import { useApp } from "@/lib/store";
 import { track } from "@/lib/analytics";
@@ -37,6 +39,10 @@ export function ProofRoom({ postId }: { postId: string }) {
 
   const post = state.posts.find((entry) => entry.id === postId);
   const analysis = useMemo(() => (post ? analyseProof(post) : null), [post]);
+  const trailMatch = useMemo(
+    () => rankMatches(state.posts).find((pair) => pair.lostId === postId || pair.foundId === postId),
+    [state.posts, postId],
+  );
 
   const [ran, setRan] = useState(false);
   const [running, setRunning] = useState(false);
@@ -181,6 +187,8 @@ export function ProofRoom({ postId }: { postId: string }) {
           {post.status === "reunited" ? "Reunited" : "Open"}
         </span>
       </header>
+
+      <AgentTrail post={post} match={trailMatch} />
 
       <div className="proof-steps" aria-label="How this room works">
         <div className="proof-step">

@@ -1622,3 +1622,167 @@
   line-height: 1;
   text-shadow: 0 2px 6px rgba(40, 30, 10, 0.14);
 }
+
+/* Tighter art keeps more of the feed above the fold. */
+.post-art {
+  aspect-ratio: 16 / 8;
+}
+
+.post-art-emoji {
+  font-size: clamp(54px, 11vw, 86px);
+}
+
+/* Fade hint that the filter chips scroll. */
+.filter-scroll {
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+}
+
+/* Two-line filters on small screens: chips stay usable, sort gets its own row. */
+@media (max-width: 760px) {
+  .filter-bar {
+    flex-wrap: wrap;
+  }
+  .filter-scroll {
+    flex: 1 1 100%;
+    order: 1;
+  }
+  .filter-actions {
+    order: 2;
+    margin-left: auto;
+  }
+  .banner {
+    flex-wrap: wrap;
+  }
+  .banner .grow {
+    min-width: calc(100% - 52px);
+  }
+  .banner .btn {
+    margin-left: 48px;
+    flex: 1 1 calc(100% - 48px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   v2 refinement: indigo marks the agent layer, coral marks missing items.
+   -------------------------------------------------------------------------- */
+
+.rail-community {
+  background: var(--surface-2);
+}
+
+.banner-icon {
+  background: var(--indigo-wash);
+  color: var(--indigo);
+}
+
+.match-hero {
+  border-color: color-mix(in srgb, var(--indigo) 22%, var(--line));
+  background:
+    radial-gradient(100% 120% at 0% 0%, var(--indigo-wash), transparent 58%),
+    var(--surface);
+}
+
+.match-hero b {
+  color: var(--ink);
+}
+
+.engine-pill.ai {
+  background: var(--indigo-wash);
+  color: var(--indigo-ink);
+}
+
+.match-flag {
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid color-mix(in srgb, var(--brand) 14%, transparent);
+}
+
+.nav-count {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.nav-item[aria-current="page"] .nav-count {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .nav-count {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .nav-item[aria-current="page"] .nav-count {
+  background: var(--brand);
+  color: #06170f;
+}
+
+.nav-dot {
+  background: var(--lost);
+}
+
+.post {
+  box-shadow: var(--shadow-xs);
+}
+
+.post:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.art-category {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--ink-soft);
+}
+
+.kind-badge,
+.badge-lost {
+  background: var(--lost-wash);
+  color: var(--lost-ink);
+}
+
+.badge-found {
+  background: var(--found-wash);
+  color: var(--found);
+}
+
+.filter-bar {
+  border-bottom-color: var(--line-soft);
+}
+
+.action[aria-pressed="true"] {
+  color: var(--lost);
+}
+
+.post-reunited {
+  background: var(--brand-wash);
+  color: var(--brand-ink);
+}
+
+.story-ring.seen {
+  background: var(--line-strong);
+}
+
+/* Location pill over artwork: readable on every palette, light or dark. */
+.art-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--ink-soft);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  max-width: 62%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.art-place svg {
+  flex: 0 0 auto;
+  color: var(--muted);
+}

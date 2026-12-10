@@ -101,6 +101,8 @@ export interface Post {
   reunitedAt?: string;
   reunitedWith?: string;
   photo?: string;
+  /** 64-bit average-hash fingerprint of the photo, used for visual matching. */
+  imageHash?: string;
   /** Recorded outcome of the two-agent proof review, if the finder ran one. */
   verdict?: Verdict;
 }

@@ -23,6 +23,8 @@ export default function AboutPage() {
           Lost-and-found groups work. They are also chaotic: forty comments, no structure, and a public argument about
           whose bag it is. yesitshere keeps the neighbourly part and quietly fixes the rest.
         </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="doc-art" src="/illustrations/community-neighbors.svg" alt="" aria-hidden />
 
         <section className="doc-section">
           <h2>The idea</h2>

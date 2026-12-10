@@ -94,7 +94,7 @@ const DAY = 24 * HOUR;
  * Builds the seeded neighborhood. Timestamps are relative so the demo always
  * looks like a living feed rather than an archived screenshot.
  */
-export function buildSeed(now = Date.now()): Post[] {
+function buildSeedInternal(now: number): Post[] {
   const at = (msAgo: number) => new Date(now - msAgo).toISOString();
 
   return [
@@ -104,13 +104,13 @@ export function buildSeed(now = Date.now()): Post[] {
       category: "Pets",
       title: "Small cream corgi found by the footbridge",
       description:
-        "She was sitting by the footbridge looking a bit lost, so I sat with her until she calmed down. Blue collar, very gentle, loves a scratch behind the ears. She is safe with me and my flatmate — we have water, a blanket and a vet contact ready.",
+        "Small cream corgi, blue collar, sitting by the footbridge in Riverside Park looking a bit lost. I sat with her until she calmed down — very gentle, loves a scratch behind the ears. She is safe with me and my flatmate, with water, a blanket and the vet number ready.",
       location: "Riverside Park · footbridge",
       area: "North Bank",
       occurredAt: at(58 * MINUTE),
       createdAt: at(52 * MINUTE),
       author: PEOPLE.jordan,
-      emoji: "🐾",
+      emoji: "🐕",
       palette: "mint",
       likes: 46,
       comments: [
@@ -140,7 +140,7 @@ export function buildSeed(now = Date.now()): Post[] {
       category: "Pets",
       title: "Milo slipped his lead near the riverwalk",
       description:
-        "Cream corgi mix, small for his breed, blue collar with a tiny silver tag. He is nervous around traffic but very friendly if you crouch down. Last seen heading north along the riverwalk just after 8.",
+        "Milo is a small cream corgi with a blue collar and a silver moon tag. He slipped his lead on the riverwalk in Riverside Park just after 8 and headed north. Nervous around traffic, very friendly if you crouch down.",
       location: "Riverside Park · north bank",
       area: "North Bank",
       occurredAt: at(3 * HOUR),
@@ -310,7 +310,7 @@ export function buildSeed(now = Date.now()): Post[] {
       category: "Keys",
       title: "Set of keys with a tiny rocket charm on the garden bench",
       description:
-        "Found on the bench by the herb beds at the community garden. Three keys on the ring and a charm I am keeping quiet about so the owner can tell me. They are behind the counter at the cafe next door.",
+        "Found on the bench by the herb beds at the community garden. A few keys on the ring and a charm I am keeping quiet about so the owner can tell me. They are behind the counter at the cafe next door.",
       location: "Maple Community Garden · midtown",
       area: "Elm Heights",
       occurredAt: at(5.5 * HOUR),
@@ -465,3 +465,17 @@ export function buildSeed(now = Date.now()): Post[] {
 }
 
 export const SEED_VERSION = 3;
+
+/**
+ * Anchors the seeded neighbourhood to 09:00 UTC of the current day.
+ * Server and client therefore build identical timestamps, which keeps
+ * hydration deterministic while the demo still looks live.
+ */
+export function seedAnchor(now = Date.now()): number {
+  const DAY = 86_400_000;
+  return Math.floor(now / DAY) * DAY + 9 * 3_600_000;
+}
+
+export function buildSeed(now = seedAnchor()): Post[] {
+  return buildSeedInternal(now);
+}

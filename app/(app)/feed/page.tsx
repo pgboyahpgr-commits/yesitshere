@@ -5,13 +5,9 @@ import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   ArrowRight,
-  BadgeCheck,
   Inbox,
   Plus,
   Search,
-  ShieldCheck,
-  SlidersHorizontal,
-  Sparkles,
 } from "lucide-react";
 import { ClaimSheet } from "@/components/feed/ClaimSheet";
 import { CommentsSheet } from "@/components/feed/CommentsSheet";
@@ -21,7 +17,8 @@ import { useToast } from "@/components/ui/Toast";
 import { rankMatches } from "@/lib/matching";
 import { useApp } from "@/lib/store";
 import { CATEGORIES, type Category, type Post } from "@/lib/types";
-import { timeAgo } from "@/lib/format";
+import { TimeAgo } from "@/components/ui/TimeAgo";
+import { categorySlug, illustrationForCategory } from "@/lib/emoji";
 
 type KindFilter = "all" | "lost" | "found" | "reunited";
 type Sort = "newest" | "loved";
@@ -30,7 +27,6 @@ function FeedInner() {
   const params = useSearchParams();
   const { state, ready, pendingClaims, myPosts } = useApp();
   const { openComposer } = useComposer();
-  const { push } = useToast();
   const router = useRouter();
 
   const [category, setCategory] = useState<Category | "all">("all");
@@ -114,11 +110,20 @@ function FeedInner() {
           >
             <span className={`story-ring${seen.includes(post.id) ? " seen" : ""}`}>
               <span className="story-inner">
-                <span className={`story-avatar palette-${post.palette}`}>{post.emoji}</span>
+                <span className={`story-avatar palette-${post.palette}`}>
+                  {illustrationForCategory(post.category) ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={illustrationForCategory(post.category) ?? ""} alt="" loading="lazy" />
+                  ) : (
+                    post.emoji
+                  )}
+                </span>
               </span>
             </span>
             <small>{post.author.name.split(" ")[0]}</small>
-            <span className="story-meta">{post.kind === "lost" ? "Missing" : "Found"} · {timeAgo(post.createdAt)}</span>
+            <span className="story-meta">
+              {post.kind === "lost" ? "Missing" : "Found"} · <TimeAgo iso={post.createdAt} />
+            </span>
           </Link>
         ))}
       </div>
@@ -155,14 +160,6 @@ function FeedInner() {
             Reunited <span className="chip-count">{counts.reunited}</span>
           </button>
           <span className="filter-divider" aria-hidden />
-          <button
-            type="button"
-            className="chip"
-            aria-pressed={category === "all"}
-            onClick={() => setCategory("all")}
-          >
-            <SlidersHorizontal size={13} aria-hidden /> {category === "all" ? "All categories" : category}
-          </button>
         </div>
         <div className="filter-actions">
           <select
@@ -177,15 +174,27 @@ function FeedInner() {
         </div>
       </div>
 
-      {category === "all" ? (
-        <div className="category-scroll" role="group" aria-label="Categories">
-          {CATEGORIES.map((value) => (
-            <button key={value} type="button" className="chip chip-ghost" onClick={() => setCategory(value)}>
-              {value}
-            </button>
-          ))}
-        </div>
-      ) : null}
+      <div className="category-scroll" role="group" aria-label="Categories">
+        <button
+          type="button"
+          className="chip chip-ghost cat-everyday"
+          aria-pressed={category === "all"}
+          onClick={() => setCategory("all")}
+        >
+          <span className="chip-dot" aria-hidden /> Everything
+        </button>
+        {CATEGORIES.map((value) => (
+          <button
+            key={value}
+            type="button"
+            className={`chip chip-ghost cat-${categorySlug(value)}`}
+            aria-pressed={category === value}
+            onClick={() => setCategory(value)}
+          >
+            <span className="chip-dot" aria-hidden /> {value}
+          </button>
+        ))}
+      </div>
 
       {query ? (
         <div className="search-note">
@@ -221,9 +230,8 @@ function FeedInner() {
         </div>
       ) : (
         <div className="empty">
-          <span className="empty-icon">
-            <Search aria-hidden />
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="empty-art" src="/illustrations/empty-search.svg" alt="" aria-hidden />
           <h3>Nothing here just yet</h3>
           <p>Try another category, clear the search, or be the first to post in {state.settings.neighborhood}.</p>
           <div className="row">

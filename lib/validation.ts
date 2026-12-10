@@ -13,6 +13,7 @@ export const matchItemSchema = z.object({
   occurredAt: z.string().max(40).optional(),
   createdAt: z.string().max(40).optional(),
   status: z.string().max(20).optional(),
+  imageHash: z.string().max(32).optional(),
 });
 
 export const matchesRequestSchema = z.object({

@@ -4,9 +4,10 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { ArrowRight, Compass, Lock, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { rankMatches } from "@/lib/matching";
+import { illustrationForCategory } from "@/lib/emoji";
 import { NEIGHBORHOODS } from "@/lib/seed";
 import { useApp } from "@/lib/store";
-import { timeAgo } from "@/lib/format";
+import { TimeAgo } from "@/components/ui/TimeAgo";
 
 export function Aside() {
   const { state } = useApp();
@@ -58,7 +59,12 @@ export function Aside() {
                 return (
                   <Link key={`${match.lostId}-${match.foundId}`} href={`/item/${lost.id}`} className="trend-item">
                     <span className={`trend-thumb palette-${lost.palette}`} aria-hidden>
-                      {lost.emoji}
+                      {illustrationForCategory(lost.category) ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={illustrationForCategory(lost.category) ?? ""} alt="" loading="lazy" />
+                      ) : (
+                        lost.emoji
+                      )}
                     </span>
                     <span className="grow">
                       <b>{lost.title}</b>
@@ -124,12 +130,18 @@ export function Aside() {
             .map((post) => (
               <Link key={post.id} href={`/item/${post.id}`} className="trend-item">
                 <span className={`trend-thumb palette-${post.palette}`} aria-hidden>
-                  {post.emoji}
+                  {illustrationForCategory(post.category) ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={illustrationForCategory(post.category) ?? ""} alt="" loading="lazy" />
+                  ) : (
+                    post.emoji
+                  )}
                 </span>
                 <span className="grow">
                   <b>{post.title}</b>
                   <small>
-                    {post.reunitedWith ?? "Back with its owner"} · {timeAgo(post.reunitedAt ?? post.createdAt)}
+                    {post.reunitedWith ?? "Back with its owner"} ·{" "}
+                    <TimeAgo iso={post.reunitedAt ?? post.createdAt} />
                   </small>
                 </span>
               </Link>

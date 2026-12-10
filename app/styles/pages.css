@@ -2777,3 +2777,386 @@
     margin: 0 auto;
   }
 }
+
+/* --------------------------------------------------------------------------
+   v2 refinement: the proof room speaks indigo, the feed speaks jade.
+   -------------------------------------------------------------------------- */
+
+.proof-step > b {
+  background: var(--indigo-wash);
+  color: var(--indigo);
+}
+
+.claimant.is-top {
+  border-color: color-mix(in srgb, var(--indigo) 46%, var(--line));
+  background: linear-gradient(180deg, var(--indigo-wash), var(--surface) 74%);
+}
+
+.claimant-score b {
+  color: var(--indigo);
+}
+
+.agent-ok .agent-avatar {
+  background: var(--indigo-wash);
+  color: var(--indigo);
+}
+
+.agent-ok li svg {
+  color: var(--indigo);
+}
+
+.verdict {
+  border-color: color-mix(in srgb, var(--indigo) 38%, var(--line));
+  background:
+    radial-gradient(110% 120% at 100% 0%, var(--indigo-wash), transparent 58%),
+    linear-gradient(170deg, var(--indigo-wash), var(--surface) 55%);
+  box-shadow: 0 18px 46px rgba(74, 84, 184, 0.13);
+}
+
+.verdict-icon {
+  background: var(--indigo);
+  box-shadow: 0 8px 20px rgba(74, 84, 184, 0.32);
+}
+
+.verdict-score b {
+  color: var(--indigo);
+}
+
+.verdict-reasons svg {
+  color: var(--indigo);
+}
+
+.verdict .meter > i {
+  background: linear-gradient(90deg, var(--brand-bright), var(--brand));
+}
+
+.activity-icon.kind-claim {
+  background: var(--indigo-wash);
+  color: var(--indigo);
+}
+
+.profile-cover {
+  background:
+    radial-gradient(60% 120% at 15% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(112deg, var(--brand-wash), var(--indigo-wash) 46%, var(--amber-wash));
+}
+
+.settings-icon {
+  background: var(--surface-3);
+  color: var(--ink-soft);
+}
+
+.settings-ai .settings-icon {
+  background: var(--indigo-wash);
+  color: var(--indigo);
+}
+
+.settings-ai {
+  border-color: color-mix(in srgb, var(--indigo) 20%, var(--line));
+}
+
+.hero-agent-icon {
+  background: var(--indigo);
+}
+
+.mini-verdict {
+  background: var(--indigo);
+}
+
+.float-chip.chip-ai {
+  color: var(--indigo);
+}
+
+.verdict-mini-head b {
+  color: var(--indigo);
+}
+
+.verdict-mini li svg {
+  color: var(--indigo);
+}
+
+.bento-wide .bento-icon {
+  background: var(--indigo-wash);
+  color: var(--indigo);
+}
+
+.proof-card .agent-line.ok {
+  background: var(--indigo-wash);
+  color: var(--indigo-ink);
+}
+
+.proof-card .section-head h2 svg {
+  color: var(--indigo);
+}
+
+.search-result .badge-lost {
+  background: var(--lost-wash);
+  color: var(--lost-ink);
+}
+
+.area-card {
+  background:
+    radial-gradient(120% 140% at 100% 0%, var(--indigo-wash), transparent 62%),
+    linear-gradient(160deg, var(--brand-wash), var(--surface));
+  border-color: var(--brand-wash-2);
+}
+
+.area-stats b {
+  color: var(--brand-ink);
+}
+
+.fab {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 12px 30px rgba(12, 18, 15, 0.28);
+}
+
+[data-theme="dark"] .fab {
+  background: var(--brand);
+  color: #06170f;
+}
+
+.item-art,
+.post-art {
+  background-color: var(--art-c);
+}
+
+/* ------------------------------ agent trail ------------------------------- */
+
+.agent-trail {
+  border: 1px solid color-mix(in srgb, var(--indigo) 20%, var(--line));
+  background:
+    radial-gradient(80% 140% at 0% 0%, var(--indigo-wash), transparent 62%),
+    var(--surface);
+  border-radius: var(--r-lg);
+  padding: 14px 16px 16px;
+  margin-bottom: 16px;
+}
+
+.agent-trail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.agent-trail-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.trail-step {
+  position: relative;
+  display: flex;
+  gap: 9px;
+  padding-right: 10px;
+}
+
+.trail-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 13px;
+  width: 10px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.trail-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.trail-step.is-done .trail-icon {
+  background: var(--indigo-wash);
+  border-color: color-mix(in srgb, var(--indigo) 30%, var(--line));
+  color: var(--indigo);
+}
+
+.trail-step.is-active .trail-icon {
+  background: var(--amber-wash);
+  border-color: color-mix(in srgb, var(--amber) 35%, var(--line));
+  color: var(--amber);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 12%, transparent);
+}
+
+.trail-step.is-waiting .trail-icon {
+  border-style: dashed;
+}
+
+.trail-text b {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 650;
+  color: var(--ink-soft);
+  letter-spacing: -0.005em;
+}
+
+.trail-text small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.625rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.trail-step.is-waiting .trail-text b {
+  color: var(--muted-2);
+}
+
+@media (max-width: 860px) {
+  .agent-trail-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .trail-step:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .agent-trail-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.doc-art {
+  display: block;
+  width: min(100%, 380px);
+  height: auto;
+  margin: 18px auto 0;
+}
+
+/* The proof room earns a wider canvas than the feed. */
+.content:has(.proof) {
+  max-width: 900px;
+}
+
+.proof-head .trend-thumb img,
+.claimant header .avatar,
+.claim-card .trend-thumb img {
+  object-fit: contain;
+}
+
+@media (min-width: 1100px) {
+  .proof-card .claimant-list {
+    gap: 14px;
+  }
+}
+
+/* Hero composition: the card and the proof strip stack instead of colliding. */
+.hero-visual {
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-height: 500px;
+}
+
+.hero-card {
+  transform: rotate(1.2deg);
+}
+
+.hero-agent {
+  position: static;
+  transform: rotate(-1deg);
+  width: min(100%, 360px);
+  margin-top: -6px;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-toast {
+  top: 4px;
+  right: 2px;
+  z-index: 3;
+}
+
+.hero-card-back {
+  inset: 30px 22px 84px 22px;
+}
+
+@media (max-width: 760px) {
+  .hero-visual {
+    min-height: 0;
+    gap: 10px;
+  }
+  .hero-toast {
+    top: -10px;
+  }
+}
+
+/* Grid children must be allowed to shrink below their content width. */
+.activity-list > li,
+.profile-post-list > li,
+.claim-list > li {
+  min-width: 0;
+}
+
+.activity-item,
+.profile-post,
+.claim-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.activity-item .grow,
+.profile-post .grow,
+.claim-card .grow {
+  min-width: 0;
+}
+
+.activity-item b,
+.profile-post b,
+.claim-card b {
+  display: block;
+  max-width: 100%;
+}
+
+.activity-meta {
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+
+/* Solid accent surfaces keep white text legible in both themes. */
+.hero-toast {
+  background: var(--brand-fill);
+  color: var(--brand-fill-ink);
+}
+
+.hero-agent-icon,
+.verdict-icon {
+  background: var(--indigo-fill);
+  color: var(--indigo-fill-ink);
+}
+
+.mini-verdict {
+  background: var(--indigo-fill);
+  color: var(--indigo-fill-ink);
+}
+
+.mini-verdict span {
+  opacity: 0.92;
+}
+
+.fab {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+[data-theme="dark"] .fab {
+  background: var(--brand-fill);
+  color: var(--brand-fill-ink);
+}
+
+.area-card .btn-primary,
+.btn-primary {
+  color: var(--btn-ink);
+}

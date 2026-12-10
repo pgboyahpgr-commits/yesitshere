@@ -18,7 +18,8 @@ import {
 import { Sheet } from "@/components/ui/Sheet";
 import { useToast } from "@/components/ui/Toast";
 import { fileToImage, requestAssist } from "@/lib/client-api";
-import { CATEGORY_EMOJI, paletteForCategory } from "@/lib/emoji";
+import { computeImageHash } from "@/lib/image-hash";
+import { CATEGORY_EMOJI, categorySlug, paletteForCategory } from "@/lib/emoji";
 import { scanText } from "@/lib/safety";
 import { useApp } from "@/lib/store";
 import { CATEGORIES, type Category, type ItemKind, type PrivateClue } from "@/lib/types";
@@ -49,6 +50,7 @@ export function ComposerSheet({ initial, onClose }: { initial: ComposerPrefill; 
   const [occurredAt, setOccurredAt] = useState(toLocalInput(new Date().toISOString()));
   const [emoji, setEmoji] = useState(initial.emoji ?? "📦");
   const [photo, setPhoto] = useState(initial.photo ?? "");
+  const [photoHash, setPhotoHash] = useState("");
   const [clue1, setClue1] = useState(initial.clues?.[0]?.question ?? "");
   const [answer1, setAnswer1] = useState(initial.clues?.[0]?.answer ?? "");
   const [clue2, setClue2] = useState(initial.clues?.[1]?.question ?? "");
@@ -70,7 +72,13 @@ export function ComposerSheet({ initial, onClose }: { initial: ComposerPrefill; 
   async function pickPhoto(file?: File) {
     if (!file) return;
     try {
-      setPhoto(await fileToImage(file));
+      const data = await fileToImage(file);
+      setPhoto(data);
+      try {
+        setPhotoHash(await computeImageHash(data));
+      } catch {
+        setPhotoHash("");
+      }
     } catch (error) {
       push(error instanceof Error ? error.message : "Could not add that photo.", "error");
     }
@@ -148,6 +156,7 @@ export function ComposerSheet({ initial, onClose }: { initial: ComposerPrefill; 
       emoji,
       palette: paletteForCategory(category),
       photo: photo || undefined,
+      imageHash: photo ? photoHash || undefined : undefined,
       clues:
         kind === "found"
           ? [
@@ -214,14 +223,14 @@ export function ComposerSheet({ initial, onClose }: { initial: ComposerPrefill; 
               <button
                 key={value}
                 type="button"
-                className="chip"
+                className={`chip cat-${categorySlug(value)}`}
                 aria-pressed={category === value}
                 onClick={() => {
                   setCategory(value);
                   setEmoji(CATEGORY_EMOJI[value][0]);
                 }}
               >
-                {value}
+                <span className="chip-dot" aria-hidden /> {value}
               </button>
             ))}
           </div>
@@ -359,7 +368,7 @@ export function ComposerSheet({ initial, onClose }: { initial: ComposerPrefill; 
             <div className="photo-preview">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photo} alt="Your attached photo" />
-              <button type="button" className="btn btn-sm" onClick={() => setPhoto("")}>
+              <button type="button" className="btn btn-sm" onClick={() => { setPhoto(""); setPhotoHash(""); }}>
                 <Trash2 size={14} aria-hidden /> Remove
               </button>
             </div>

@@ -23,6 +23,8 @@ export default function HowItWorksPage() {
           Three systems do the work: a matcher that explains its scores, private questions that only the finder sees, and
           a proof room where two agents argue about the evidence so you do not have to hold it all in your head.
         </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="doc-art" src="/illustrations/smart-match.svg" alt="" aria-hidden />
 
         <section className="doc-section">
           <h2>1. The matcher is deliberately boring</h2>

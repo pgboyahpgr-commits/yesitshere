@@ -50,7 +50,7 @@ export function Rail() {
   return (
     <>
       <aside className="rail" aria-label="Main navigation">
-        <Link href="/" className="brand" aria-label="yesitshere home">
+        <Link href="/" className="brand">
           <LogoMark />
           <span className="brand-text">
             <Wordmark />

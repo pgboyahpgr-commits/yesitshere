@@ -1064,3 +1064,113 @@
   gap: 3px;
   flex: 0 0 auto;
 }
+
+/* Icon buttons can host a status dot. */
+.icon-btn {
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   v2 refinement: colour carries meaning, neutrals carry the interface.
+   -------------------------------------------------------------------------- */
+
+.btn-primary {
+  box-shadow: 0 1px 2px rgba(10, 45, 32, 0.16), 0 8px 22px rgba(15, 107, 79, 0.18);
+}
+
+.avatar-ringed {
+  background: conic-gradient(from 140deg, var(--brand-bright), var(--indigo), var(--amber), var(--lost), var(--brand-bright));
+}
+
+.chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cat, var(--muted));
+  box-shadow: 0 0 0 2px var(--cat-wash, transparent);
+  flex: 0 0 auto;
+}
+
+.chip[aria-pressed="true"] .chip-dot {
+  background: currentColor;
+  box-shadow: none;
+}
+
+.notice-info {
+  background: var(--indigo-wash);
+  color: var(--indigo-ink);
+}
+
+.notice-soft {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.dot-badge::after {
+  background: var(--lost);
+}
+
+/* --------------------------- item illustrations --------------------------- */
+
+.post-art-illustration {
+  position: relative;
+  z-index: 1;
+  width: min(62%, 260px);
+  height: auto;
+  filter: drop-shadow(0 18px 26px rgba(60, 42, 22, 0.16));
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+.post:hover .post-art-illustration {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.item-art .post-art-illustration {
+  width: min(48%, 320px);
+}
+
+.empty-art {
+  width: min(72%, 240px);
+  height: auto;
+  margin-bottom: 4px;
+}
+
+.trend-thumb img,
+.mini-item img {
+  width: 74%;
+  height: auto;
+}
+
+/* Contrast and scale refinements after the accessibility audit. */
+[data-theme="dark"] {
+  --muted-2: #7f8b82;
+}
+
+.search-text {
+  color: var(--muted);
+}
+
+.post-cta-note {
+  color: var(--muted);
+}
+
+.post-art-illustration {
+  width: min(70%, 290px);
+}
+
+.item-art .post-art-illustration {
+  width: min(54%, 340px);
+}
+
+.story-avatar img {
+  width: 68%;
+  height: auto;
+}
+
+.trend-thumb img,
+.mini-item img {
+  width: 76%;
+  height: auto;
+  object-fit: contain;
+}

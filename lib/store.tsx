@@ -17,6 +17,7 @@ export interface NewPostInput {
   emoji: string;
   palette: Post["palette"];
   photo?: string;
+  imageHash?: string;
   clues: PrivateClue[];
 }
 
@@ -235,6 +236,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         claims: [],
         status: "open",
         photo: input.photo,
+        imageHash: input.imageHash,
       };
       return { ...current, posts: [post, ...current.posts] };
     });

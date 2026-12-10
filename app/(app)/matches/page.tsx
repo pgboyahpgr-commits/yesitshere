@@ -24,7 +24,7 @@ export default function MatchesPage() {
     setLoading(true);
     try {
       const data = await requestMatches(
-        state.posts.map(({ id, kind, title, description, category, location, occurredAt, createdAt, status }) => ({
+        state.posts.map(({ id, kind, title, description, category, location, occurredAt, createdAt, status, imageHash }) => ({
           id,
           kind,
           title,
@@ -34,6 +34,7 @@ export default function MatchesPage() {
           occurredAt,
           createdAt,
           status,
+          imageHash,
         })),
         state.settings.ai,
       );
@@ -186,9 +187,8 @@ export default function MatchesPage() {
         </div>
       ) : (
         <div className="empty">
-          <span className="empty-icon">
-            <Sparkles aria-hidden />
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="empty-art" src="/illustrations/smart-match.svg" alt="" aria-hidden />
           <h3>No likely pairs yet</h3>
           <p>
             Matches appear when a missing report and a found report share a category and enough detail. Post both sides

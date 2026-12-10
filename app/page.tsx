@@ -161,9 +161,8 @@ export default function LandingPage() {
                 <span className="badge badge-dot badge-found">Found</span>
               </div>
               <div className="hero-art palette-mint">
-                <span className="post-art-emoji" role="img" aria-label="Dog">
-                  🐾
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="post-art-illustration" src="/illustrations/item-pet.svg" alt="" aria-hidden />
                 <span className="art-category">Pets</span>
                 <span className="match-flag">
                   <ShieldCheck size={12} aria-hidden /> 92% match

@@ -6,7 +6,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link href="/" className="brand" aria-label="yesitshere home">
+        <Link href="/" className="brand">
           <LogoMark size={34} />
           <span className="brand-text">
             <Wordmark compact />

@@ -23,6 +23,8 @@ export default function SafetyPage() {
           Most handovers are two kind people meeting outside a café. A few are not. These rules keep the good ones easy and
           the odd ones boring.
         </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="doc-art" src="/illustrations/safe-handover.svg" alt="" aria-hidden />
 
         <section className="doc-section">
           <h2>Never put these in a public post</h2>

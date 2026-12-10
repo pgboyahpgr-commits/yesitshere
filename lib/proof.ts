@@ -154,8 +154,9 @@ export function analyseProof(post: Post): ProofAnalysis {
   if (top?.positives.length) reasoning.push(top.positives[0]);
   if (top?.concerns.length) reasoning.push(top.concerns[0]);
 
+  const askedQuestions = post.clues.map((clue) => tokenize(clue.question));
   const openQuestions = suggestClues(post.category).filter(
-    (question) => !post.clues.some((clue) => clue.question.toLowerCase() === question.toLowerCase()),
+    (question) => !askedQuestions.some((asked) => overlap(tokenize(question), asked) > 0.45),
   );
 
   return {
