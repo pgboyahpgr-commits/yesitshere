@@ -1,0 +1,20 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env*.local
+*.log
+.DS_Store
+.vercel
+coverage
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# large local copies and notes
+we-found-it/
+we-found-it-live/
+uploads/
+*.zip
+.freebuff/
+AGENTS.md

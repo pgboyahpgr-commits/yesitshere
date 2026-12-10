@@ -1,0 +1,200 @@
+/* ==========================================================================
+   yesitshere — design tokens
+   One source of truth for colour, type, space, radius, shadow and motion.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f8f6f0;
+  --bg-tint: #f2efe6;
+  --surface: #ffffff;
+  --surface-2: #fbfaf5;
+  --surface-3: #f2efe6;
+  --surface-inverse: #16201a;
+
+  /* Ink */
+  --ink: #17211b;
+  --ink-soft: #445147;
+  --muted: #788173;
+  --muted-2: #98a093;
+
+  /* Lines */
+  --line: #e7e3d8;
+  --line-strong: #d8d3c5;
+  --line-soft: #f0ede4;
+
+  /* Brand — "found green" */
+  --brand: #1c7a4f;
+  --brand-strong: #145f3d;
+  --brand-bright: #2aa467;
+  --brand-wash: #e8f4ec;
+  --brand-wash-2: #dcefe3;
+  --brand-ink: #0d4a2e;
+
+  /* Accents */
+  --lost: #d9644f;
+  --lost-wash: #fbeae5;
+  --found: #1c7a4f;
+  --found-wash: #e8f4ec;
+  --amber: #c58a1f;
+  --amber-wash: #fbf1da;
+  --sky: #3c6f92;
+  --sky-wash: #e8f0f6;
+
+  /* Focus */
+  --focus: #1c7a4f;
+  --focus-ring: 0 0 0 3px rgba(28, 122, 79, 0.22);
+
+  /* Radii */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(24, 32, 22, 0.05);
+  --shadow-sm: 0 1px 2px rgba(24, 32, 22, 0.05), 0 3px 10px rgba(24, 32, 22, 0.04);
+  --shadow-md: 0 10px 30px rgba(24, 32, 22, 0.08);
+  --shadow-lg: 0 28px 70px rgba(20, 28, 18, 0.16);
+  --shadow-pop: 0 18px 44px rgba(18, 26, 16, 0.18);
+
+  /* Space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 56px;
+  --s-10: 72px;
+
+  /* Type */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: clamp(2.25rem, 4.2vw, 3.5rem);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 130ms;
+  --dur: 220ms;
+  --dur-slow: 420ms;
+
+  /* Layout */
+  --rail-w: 252px;
+  --aside-w: 332px;
+  --feed-max: 660px;
+  --shell-max: 1440px;
+  --topbar-h: 68px;
+  --dock-h: 66px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0c110e;
+  --bg-tint: #101712;
+  --surface: #141c17;
+  --surface-2: #18211b;
+  --surface-3: #1d2822;
+  --surface-inverse: #eef3ec;
+
+  --ink: #eef3ec;
+  --ink-soft: #c3cdc0;
+  --muted: #93a08f;
+  --muted-2: #7d8a79;
+
+  --line: #26322b;
+  --line-strong: #33413a;
+  --line-soft: #1e2a23;
+
+  --brand: #4dc98b;
+  --brand-strong: #3bb678;
+  --brand-bright: #66dda1;
+  --brand-wash: #14291f;
+  --brand-wash-2: #173428;
+  --brand-ink: #a7e8c6;
+
+  --lost: #f0897a;
+  --lost-wash: #2e1a18;
+  --found: #4dc98b;
+  --found-wash: #14291f;
+  --amber: #e3b265;
+  --amber-wash: #2b2317;
+  --sky: #7fb4d8;
+  --sky-wash: #16232c;
+
+  --focus: #66dda1;
+  --focus-ring: 0 0 0 3px rgba(77, 201, 139, 0.28);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 3px 12px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* Per-item art palettes — used by cards, mini icons and story rings. */
+.palette-dawn {
+  --art-a: #f7e2c6;
+  --art-b: #f3c3a3;
+  --art-c: #f9eed6;
+  --art-ink: #8a5a33;
+}
+.palette-mint {
+  --art-a: #d8efe0;
+  --art-b: #a9d9bd;
+  --art-c: #eef6e4;
+  --art-ink: #2f6b4c;
+}
+.palette-lilac {
+  --art-a: #e6ddf2;
+  --art-b: #c5b2df;
+  --art-c: #f3ece9;
+  --art-ink: #5c4779;
+}
+.palette-sky {
+  --art-a: #dbe9f2;
+  --art-b: #b0cde0;
+  --art-c: #e8f0e9;
+  --art-ink: #37596f;
+}
+.palette-sand {
+  --art-a: #f3e7c9;
+  --art-b: #e3cd99;
+  --art-c: #f8ecda;
+  --art-ink: #7a5f26;
+}
+.palette-rose {
+  --art-a: #f7dfe4;
+  --art-b: #e8bcc7;
+  --art-c: #f9ece3;
+  --art-ink: #8a4a5c;
+}
+.palette-ocean {
+  --art-a: #d6e5ec;
+  --art-b: #9dbfd1;
+  --art-c: #e4ecee;
+  --art-ink: #2f5a63;
+}
+.palette-ember {
+  --art-a: #fae2d3;
+  --art-b: #f2b394;
+  --art-c: #f9eddc;
+  --art-ink: #92452a;
+}
